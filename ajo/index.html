@@ -60,7 +60,7 @@ dialog .shot { max-width: 100%; max-height: 46vh; margin: 0 auto; display: block
 .account { background: rgba(255, 255, 255, .1); border-radius: 14px; padding: 10px 10px 10px 14px; } .account .nr { font-size: 21px; font-weight: 800; letter-spacing: .02em; user-select: all; -webkit-user-select: all; } .copy { width: auto; padding: 10px 18px; font-size: 14px; }
 .count { font-size: 44px; font-weight: 800; text-align: center; line-height: 1.1; font-variant-numeric: tabular-nums; }
 footer { color: var(--soft); font-size: 12px; text-align: center; text-shadow: 0 1px 4px #000; display: grid; gap: 6px; padding-top: 6px; } footer a { color: var(--soft); }
-#toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 160%); background: #2e8b57; padding: 12px 18px; border-radius: 12px; width: max-content; max-width: 92vw; transition: transform .3s; z-index: 9; } #toast.on { transform: translate(-50%, 0); }
+#toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 160%); background: #2e8b57; padding: 12px 18px; border-radius: 12px; width: max-content; max-width: 92vw; transition: transform .3s, opacity .3s; opacity: 0; pointer-events: none; z-index: 9; } #toast.on { transform: translate(-50%, 0); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ring .galaxy img, .live i { animation: none; } }
 </style>
 </head>
