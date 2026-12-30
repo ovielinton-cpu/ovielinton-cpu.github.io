@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Ajo - Linton Finance Hub</title>
+<meta name="description" content="Follow your Ajo group live: who collects, who has paid, and when it is your turn.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0616">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self' https://*.firebasedatabase.app; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="You are invited to a live Ajo group">
+<meta property="og:description" content="Tap to see who collects, who has paid, and when it is your turn.">
+<meta property="og:image" content="https://ovielinton-cpu.github.io/ajo/img/invite.jpg">
+<meta property="og:url" content="https://ovielinton-cpu.github.io/ajo/">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<style>
+:root { --night: #0a0616; --ink: #2a0845; --gold: #ffd54f; --soft: #d9cfe6; --green: #5de88c; --orange: #ffb74d; --red: #ff5252; --pane: rgba(10, 6, 22, .72); --rim: rgba(142, 107, 255, .5); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); }
+body { min-height: 100vh; color: #fff; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(img/sky.jpg) center / cover; }
+main { width: min(100%, 520px); margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+header { display: flex; align-items: center; gap: 12px; text-shadow: 0 1px 6px #000; }
+header img { width: 44px; height: 44px; border-radius: 12px; }
+header div { flex: 1; min-width: 0; }
+h1 { font-size: 21px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+h2 { font-size: 15px; font-weight: 700; }
+.app { color: var(--gold); font-size: 13px; }
+.live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px; background: rgba(122, 11, 30, .8); font-size: 12px; font-weight: 800; }
+.live i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: beat 1.6s ease-in-out infinite; }
+.live.off { background: rgba(90, 90, 90, .7); } .live.off i { background: var(--soft); animation: none; }
+@keyframes beat { 50% { opacity: .25; } }
+.pane { background: var(--pane); border: 1px solid var(--rim); border-radius: 20px; padding: 14px; display: grid; gap: 10px; }
+.soft { color: var(--soft); font-size: 13px; } .gold { color: var(--gold); } .green { color: var(--green); } .orange { color: var(--orange); } .bad { color: #ff9e94; }
+.row { display: flex; align-items: center; gap: 10px; } .row > .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.big { font-size: 17px; font-weight: 800; line-height: 1.25; }
+button, .button { font: 700 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; border: 0; border-radius: 24px; padding: 13px 18px; cursor: pointer; text-align: center; text-decoration: none; display: block; width: 100%; background: #2e8b57; text-shadow: none; }
+button:active, .button:active { filter: brightness(1.2); } button:focus-visible, .button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button[disabled] { opacity: .55; cursor: default; }
+button.gold, .button.gold { background: var(--gold); color: var(--ink); } button.quiet { background: none; color: var(--soft); padding: 8px; font-size: 13px; width: auto; } button.line { background: rgba(10, 6, 22, .45); border: 1px solid var(--soft); }
+.ring { position: relative; width: 100%; aspect-ratio: 1 / 1.1; max-height: 520px; overflow: hidden; border-radius: 24px; touch-action: pan-y; }
+.ring .galaxy { position: absolute; left: 50%; top: 51.5%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.ring .galaxy img { width: 100%; height: 100%; animation: turn 140s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.ring .core { position: absolute; left: 50%; top: 51.5%; width: 58%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(10, 6, 22, .95) 0 58%, rgba(10, 6, 22, .6) 80%, transparent); display: grid; place-content: center; text-align: center; padding: 8%; gap: 2px; }
+.ring .core b { font-size: clamp(24px, 8.4vw, 38px); line-height: 1.1; font-weight: 800; }
+.planet { position: absolute; left: 0; top: 0; text-align: center; will-change: transform; }
+.planet img { display: block; margin: 0 auto; } .planet.owes img { filter: brightness(.55) saturate(.7); }
+.planet span { display: block; font-size: 12px; font-weight: 800; line-height: 1.15; text-shadow: 0 0 4px #000, 0 0 8px #000, 0 1px 2px #000; white-space: nowrap; }
+.planet em { position: absolute; right: 50%; bottom: 14px; margin-right: -26px; width: 20px; height: 20px; border-radius: 50%; background: #2e8b57; border: 2px solid var(--night); font: 800 12px/16px system-ui; }
+.crown { position: absolute; left: 50%; top: 0; transform: translateX(-50%); filter: drop-shadow(0 2px 5px #000); }
+.bar { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .2); overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 6px; background: #ab47bc; transition: width .6s; }
+ul { list-style: none; padding: 0; display: grid; gap: 8px; } li { display: flex; align-items: center; gap: 10px; } li img { width: 30px; height: 30px; } li .grow { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; } li small { display: block; font-weight: 400; color: var(--soft); font-size: 12px; }
+.tick { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #ddd; flex: none; text-align: center; font: 800 14px/20px system-ui; } .tick.on { background: #2e8b57; border-color: #2e8b57; }
+dialog { border: 1px solid var(--rim); border-radius: 24px; background: #160c2b; color: #fff; width: min(92vw, 380px); max-height: 88vh; padding: 20px; margin: auto; } dialog::backdrop { background: rgba(0, 0, 0, .65); }
+dialog .stack { display: grid; gap: 10px; } dialog .pick { display: flex; align-items: center; gap: 12px; text-align: left; background: #2a1b46; border-radius: 14px; padding: 10px 14px; } dialog .pick img { width: 34px; height: 34px; }
+dialog .shot { max-width: 100%; max-height: 46vh; margin: 0 auto; display: block; border-radius: 10px; background: #eee; }
+.account { background: rgba(255, 255, 255, .1); border-radius: 14px; padding: 10px 10px 10px 14px; } .account .nr { font-size: 21px; font-weight: 800; letter-spacing: .02em; user-select: all; -webkit-user-select: all; } .copy { width: auto; padding: 10px 18px; font-size: 14px; }
+.count { font-size: 44px; font-weight: 800; text-align: center; line-height: 1.1; font-variant-numeric: tabular-nums; }
+footer { color: var(--soft); font-size: 12px; text-align: center; text-shadow: 0 1px 4px #000; display: grid; gap: 6px; padding-top: 6px; } footer a { color: var(--soft); }
+#toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 160%); background: #2e8b57; padding: 12px 18px; border-radius: 12px; width: max-content; max-width: 92vw; transition: transform .3s; z-index: 9; } #toast.on { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .ring .galaxy img, .live i { animation: none; } }
+</style>
+</head>
+<body>
+<main id="page">
+  <header><img src="img/logo.jpg" alt=""><div><div class="app">Linton Finance Hub</div><h1 id="title">Opening the group...</h1></div></header>
+  <noscript><div class="pane">Please switch JavaScript on in your browser: this page opens the group on your phone, not on a server.</div></noscript>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="window"></dialog>
+<script src="ajo.js"></script>
+</body>
+</html>
