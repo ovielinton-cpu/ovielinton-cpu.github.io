@@ -47,20 +47,27 @@
   }
 
   async function stock() {
-    if (!("serviceWorker" in navigator) || !window.caches) return;
-    const cache = await caches.open("hub"), next = await kept(cache, "next");
+    /* Without a keeper (a private window, for example) the app comes straight from the website every time. */
+    let cache, refused = null;
+    try {
+      cache = await caches.open("hub"); if (!crypto.subtle) throw new Error("no fingerprints");
+      navigator.serviceWorker.addEventListener("controllerchange", () => {});
+    } catch (e) { return console.warn("no keeper:", String(e && e.message || e)); }
+    const keeper = navigator.serviceWorker.register("sw.js", { scope: BASE }).catch(e => { refused = e; });
+    await Promise.race([keeper, pause(1.5)]);  // a refusal comes at once; a slow phone gets its time, and loads meanwhile
+    if (refused) return console.warn("no keeper:", String(refused.message || refused));
+    const next = await kept(cache, "next");
     if (next) { await keep(cache, "current", next); await cache.delete(BASE + "next"); }
-    const now = next || await kept(cache, "current");
-    const worker = await navigator.serviceWorker.register("sw.js", { scope: BASE });
-    setTimeout(() => refresh(cache).catch(() => {}), 9000);  // what can come later, and a newer version: that one is there the next time
-    if (!now) {
+    if (!next && !await kept(cache, "current")) {
       const list = await newest();
       await bring(cache, list, (got, all) => say(`Loading ${mb(got)} of ${mb(all)} MB`, got / all, "Only this first time. After that the app also opens without internet."));
       await keep(cache, "current", list);
       navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {});
     }
-    (worker.active || navigator.serviceWorker.controller || { postMessage() {} }).postMessage("again");
-    if (!navigator.serviceWorker.controller) await Promise.race([new Promise(r => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true })), pause(5)]);
+    setTimeout(() => refresh(cache).catch(() => {}), 9000);  // what can come later, and a newer version: that one is there the next time
+    const worker = await Promise.race([keeper, pause(15)]);
+    if (worker && !navigator.serviceWorker.controller) await Promise.race([new Promise(r => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true })), pause(8)]);
+    (navigator.serviceWorker.controller || worker && worker.active || { postMessage() {} }).postMessage("again");
   }
   async function refresh(cache) {
     while (!shown) await pause(2);
@@ -71,6 +78,31 @@
     if (list.version !== now.version) { await bring(cache, list); await keep(cache, "next", list); }
     const good = new Set([...now.files, ...list.files].map(f => BASE + "f/" + f.id));
     for (const r of await cache.keys()) { const p = new URL(r.url).pathname; if (p.startsWith(BASE + "f/") && !good.has(p)) await cache.delete(r); }
+  }
+
+  /* The display engine puts its own page setting in place of ours. With that one Safari zooms into a field that is tapped,
+     and stays there: everything after it is cut off on the right. Upright, the app has the whole screen of an iPhone, with the
+     line at its bottom; lying on its side, Safari keeps the page away from the camera. */
+  const lying = () => screen.orientation && /^landscape/.test(screen.orientation.type || "");
+  const size = () => { const want = "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" + (lying() ? "" : ", viewport-fit=cover"); for (const m of document.querySelectorAll('meta[name="viewport"]')) if (m.content !== want) m.content = want; };
+  new MutationObserver(size).observe(document.head, { childList: true });
+
+  /* The app asks for the room of that line, and hears it again when it changes (in_browser.py) */
+  const edge = document.createElement("i"); edge.style.cssText = "position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
+  document.body.append(edge); let told = -1;
+  const channel = "BroadcastChannel" in window ? new BroadcastChannel("hub") : null, tell = again => { const now = edge.offsetHeight; if (channel && (again || now !== told)) channel.postMessage(told = now); };
+  if (channel) channel.onmessage = e => { if (e.data === "?") tell(true); };
+  addEventListener("resize", () => { size(); setTimeout(tell, 300); }); document.addEventListener("visibilitychange", () => setTimeout(tell, 500));
+  for (const s of [1, 3, 8, 20]) setTimeout(tell, s * 1000);
+
+  /* ---- the way to the Home Screen, in the words of this browser */
+  function steps() {
+    const safari = +(/Version\/(\d+)/.exec(agent) || [])[1] || 0, corner = /CriOS|FxiOS|EdgiOS/.test(agent) || !/iPhone|iPod/i.test(agent), inside = !/Safari\//.test(agent);
+    const put = (id, title, words) => { $(id).querySelector("b").textContent = title; $(id).querySelector("span").textContent = words; };
+    if (corner) put("share", "Tap the Share sign", "At the top right, next to the address.");
+    else if (safari >= 26) put("share", "Tap the three dots, then Share", "The dots are at the bottom right. If you see the Share sign itself, tap that.");
+    else if (safari) put("share", "Tap the Share sign", "At the bottom of Safari, in the middle.");
+    if (inside) { $("inside").hidden = false; $("taps").textContent = "This window belongs to another app, so first open the page in Safari."; }
   }
 
   /* ---- the app */
@@ -89,7 +121,7 @@
   async function start() {
     door("wait");
     try {
-      await stock();
+      await stock().catch(e => { if (e && e.name === "QuotaExceededError") console.warn("no room to keep the app"); else throw e; });
       say("Opening...");
       const Plain = window.Worker;
       window.Worker = class extends Plain { constructor(...a) { super(...a); this.addEventListener("message", e => { if (e.data === "hub:ready") open(); }); } };
@@ -106,5 +138,5 @@
   let looked = null; try { looked = sessionStorage.getItem("hub.look"); } catch (e) { /* asks again */ }
   const go = () => { try { sessionStorage.setItem("hub.look", "1"); } catch (e) { /* asks again */ } start(); };
   if (home || looked || !iphone && !android) start();
-  else { door(iphone ? "iphone" : "android"); $(iphone ? "look" : "here").onclick = go; newest().then(l => { const n = mine(l.files).filter(f => !f.later).reduce((s, f) => s + (f.gz || f.size), 0); if ($("size")) $("size").textContent = Math.round(n / 1e6) + " MB"; }).catch(() => {}); }
+  else { if (iphone) steps(); door(iphone ? "iphone" : "android"); $(iphone ? "look" : "here").onclick = go; newest().then(l => { const n = mine(l.files).filter(f => !f.later).reduce((s, f) => s + (f.gz || f.size), 0); if ($("size")) $("size").textContent = Math.round(n / 1e6) + " MB"; }).catch(() => {}); }
 })();

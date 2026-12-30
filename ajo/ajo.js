@@ -144,7 +144,7 @@ function h(tag, more = {}, ...kids) {
 }
 const planet = (k, size) => h("img", { src: `img/p${k}.webp`, width: size, height: size, alt: "" });
 let toastEnds; function toast(words, seconds = 5) { const t = $("toast"); t.textContent = words; t.classList.add("on"); clearTimeout(toastEnds); toastEnds = setTimeout(() => t.classList.remove("on"), seconds * 1000); }
-function ask(title, ...kids) { const w = $("window"); w.replaceChildren(h("div", { class: "stack" }, h("h1", {}, title), ...kids)); if (!w.open) w.showModal(); return w; }
+function ask(title, ...kids) { const w = $("window"); w.replaceChildren(h("div", { class: "stack" }, h("h1", { tabindex: "-1", autofocus: true }, title), ...kids)); if (!w.open) w.showModal(); w.querySelector("h1").focus(); return w; }
 const shut = () => $("window").close();
 
 const state = { key: null, at: null, v: null, group: null, me: { dev: "", me: null, paid: {}, slip: {}, told: "" }, off: false, over: false, seen: 0, moved: Date.now(), clock: 0, ring: null, show: null, watched: "" };
@@ -216,6 +216,9 @@ function countdown(g) {
   return h("section", { class: "pane" }, h("div", { class: "big gold" }, `The draw is ${at.toDateString() === new Date().toDateString() ? "at " + hour(at) : "on " + when(at)}`), left, h("p", { class: "soft", id: "leftwords", style: { textAlign: "center" } }, "Stay on this page: it begins by itself, on all phones at the same moment."));
 }
 
+/* a draw that everybody saw, before the admin's phone has sent the group with its order */
+const drawn = g => !g.order.length && g.draw && g.draw.given && now() > g.draw.at + g.draw.times[g.draw.times.length - 1][1] * 1000;
+
 /* is there a card with "You pay" on the page? then the account stands there */
 const asks = g => { const me = state.me.me; return !state.over && me && g.order.includes(me) && me !== g.order[g.round - 1] && !g.paid.has(me) && !state.me.paid[g.round]; };
 
@@ -242,7 +245,8 @@ function paint() {
     if (running) {
       parts.push(h("section", { class: "pane" }, h("div", { class: "row" }, h("span", { class: "grow" }, h("b", {}, `${g.paid.size} of ${g.order.length - 1} have paid`)), h("span", { class: "soft" }, `${money(g, g.each * (g.paid.size + 1))} in so far`)), h("div", { class: "bar" }, h("i", { style: { width: `${100 * g.paid.size / Math.max(1, g.order.length - 1)}%` } })), !asks(g) && account(g, collector),
         due && h("div", { class: days <= 0 ? "bad" : days <= 7 ? "orange" : "green" }, `${days < 0 ? `${-days} day${days === -1 ? "" : "s"} late` : days === 0 ? "Due today" : days === 1 ? "Due tomorrow" : `${days} days left`}: ${DAYS[due.getDay()]}, ${due.getDate()} ${MONTHS[due.getMonth()]}`)), people(g));
-    } else if (!g.order.length) parts.push(h("section", { class: "pane" }, h("h2", {}, "The order is not set yet"), h("p", { class: "soft" }, `Each member pays ${money(g, g.each)}.${g.first ? ` The first payment is due on ${g.first.getDate()} ${MONTHS[g.first.getMonth()]}.` : ""}`), h("ul", {}, g.members.map(m => h("li", {}, planet(g.planets[m], 30), h("span", { class: "grow" }, m))))));
+    } else if (drawn(g)) parts.push(h("section", { class: "pane" }, h("h2", { class: "gold" }, "The order is set"), h("ul", {}, g.draw.given.map((k, i) => h("li", {}, h("b", { class: "gold" }, String(i + 1)), planet(g.draw.kinds[k], 30), h("span", { class: "grow" }, g.draw.names[k], h("small", {}, g.draw.labels[i]))))), h("p", { class: "soft" }, "The rest comes as soon as the admin's phone is online again.")));
+    else if (!g.order.length) parts.push(h("section", { class: "pane" }, h("h2", {}, "The order is not set yet"), h("p", { class: "soft" }, `Each member pays ${money(g, g.each)}.${g.first ? ` The first payment is due on ${g.first.getDate()} ${MONTHS[g.first.getMonth()]}.` : ""}`), h("ul", {}, g.members.map(m => h("li", {}, planet(g.planets[m], 30), h("span", { class: "grow" }, m))))));
   }
   const over = g.history.filter(x => !x.skipped);
   if (over.length) parts.push(h("section", { class: "pane" }, h("h2", {}, `Already collected (${over.length})`), h("ul", {}, over.map(x => h("li", {}, planet(g.planets[x.collector] ?? 0, 30), h("span", { class: "grow" }, x.collector, h("small", {}, `Round ${x.round}`)), h("span", { class: "gold" }, money(g, x.amount)))))));
@@ -255,6 +259,7 @@ function app(g) {
   const { me } = state.me, change = !state.over && me !== null && h("button", { class: "quiet", onclick: () => who(g) }, me ? `You are ${me}. Change` : "You only look on. Change");
   const deep = `intent://ajo/${state.key}#Intent;scheme=lintonhub;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`;
   return h("footer", {}, android && h("a", { class: "button gold", href: deep }, "Open in the app"), android && h("a", { class: "button", href: PLAY, style: { background: "#5b2a9a" } }, "Get the app on Google Play"),
+    iphone && h("a", { class: "button", href: "../hub/", style: { background: "#5b2a9a" } }, "Start a group of your own"),
     h("div", {}, android ? "In the app you also see it without internet, and it reminds you when a payment is due." : iphone ? navigator.standalone ? "This page keeps itself up to date." : "On an iPhone this page is all you need. To keep it like an app: tap the Share sign (or ⋯ and Share), then “Add to Home Screen”." : "On an Android phone you can open this group in the app too."), change,
     h("div", {}, "This group is locked: only people with the link can read it. ", h("a", { href: PRIVACY }, "Privacy"), ". ", h("a", { href: `mailto:ovielinton@gmail.com?subject=${encodeURIComponent("Report a live group")}&body=${encodeURIComponent(`I want to report the live group with the number ${state.at}.\n\nWhat is wrong with it:\n`)}` }, "Report this group")));
 }

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linton Finance Hub: know your money, run your Ajo live</title>
+<meta name="description" content="A free app for your money and your Ajo. One link lets the whole group see who has paid, who collects, and the draw, on Android and iPhone.">
+<meta name="theme-color" content="#0a0616">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Linton Finance Hub">
+<meta property="og:description" content="Know your money. Run your Ajo live. Free, on Android and iPhone.">
+<meta property="og:image" content="https://ovielinton-cpu.github.io/img/share.jpg">
+<meta property="og:url" content="https://ovielinton-cpu.github.io/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root { --night: #0a0616; --ink: #2a0845; --gold: #ffd54f; --soft: #dcd2e9; --rim: rgba(142, 107, 255, .5); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); }
+body { min-height: 100vh; color: #fff; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(10, 6, 22, .3), rgba(10, 6, 22, .72)), url(img/sky.jpg) center / cover; }
+main { width: min(100%, 980px); margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+header img { width: 46px; height: 46px; border-radius: 13px; display: block; }
+.top { display: grid; gap: 34px; padding: 44px 0 26px; align-items: center; }
+h1 { font-size: clamp(33px, 8.6vw, 52px); line-height: 1.06; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+.top p { color: var(--soft); margin-top: 16px; max-width: 34em; }
+.ways { display: grid; gap: 12px; margin-top: 26px; max-width: 380px; }
+.ways a { font-weight: 700; font-size: 17px; text-align: center; text-decoration: none; border-radius: 28px; padding: 15px 22px; background: rgba(10, 6, 22, .6); color: #fff; border: 1px solid #b7a8d0; touch-action: manipulation; }
+.ways a.first { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.phones { display: flex; justify-content: center; align-items: center; }
+.phones img { width: 38%; max-width: 230px; height: auto; border-radius: 22px; border: 5px solid #05030c; box-shadow: 0 18px 50px rgba(0, 0, 0, .65), 0 0 0 1px var(--rim); }
+.phones img:nth-child(1) { margin-right: -7%; transform: translateY(5%); }
+.phones img:nth-child(2) { width: 43%; max-width: 262px; z-index: 1; }
+.phones img:nth-child(3) { margin-left: -7%; transform: translateY(5%); }
+.why { display: grid; gap: 26px; padding: 30px 0 34px; }
+.why h2 { font-size: 21px; line-height: 1.25; color: var(--gold); }
+.why p { color: var(--soft); margin-top: 6px; max-width: 36em; }
+footer { border-top: 1px solid rgba(255, 255, 255, .2); padding-top: 18px; color: var(--soft); font-size: 14px; }
+footer a { color: #fff; }
+@media (min-width: 820px) { .top { grid-template-columns: 1.05fr 1fr; padding: 72px 0 44px; } .why { grid-template-columns: repeat(3, 1fr); gap: 34px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="img/icon.png" alt=""><span>Linton Finance Hub</span></header>
+  <section class="top">
+    <div>
+      <h1>Know your money.<br>Run your Ajo live.</h1>
+      <p>Write down what you spend in ten seconds. Save together with people you trust, and let everybody watch who collects first. It's free.</p>
+      <div class="ways">
+        <a class="first" id="android" href="https://play.google.com/store/apps/details?id=com.linton.naira_finance_hub">Get it on Google Play</a>
+        <a id="iphone" href="hub/">Open it on an iPhone</a>
+      </div>
+    </div>
+    <div class="phones">
+      <img src="img/home.webp" width="540" height="1070" alt="Home: what is left this month, and how much a day is safe to spend">
+      <img src="img/draw.webp" width="540" height="1070" alt="The live draw: a galaxy chooses who collects next">
+      <img src="img/live.webp" width="540" height="1070" alt="A live group: how much you pay, the account to pay into, and who collects">
+    </div>
+  </section>
+  <section class="why">
+    <div><h2>One link for the whole group</h2><p>The admin taps Go live and sends one link. Every member sees who has paid, who collects, and which account to pay into. On Android and iPhone, with the app or without it.</p></div>
+    <div><h2>A draw that everybody witnesses</h2><p>The admin chooses a time. All phones count down together, and the draw runs on every one of them at the same moment.</p></div>
+    <div><h2>Your figures stay with you</h2><p>What you write down is kept on your own phone. No account, no login. Only a group that you make live yourself is kept online: locked, and only your link opens it.</p></div>
+  </section>
+  <footer><a href="https://ovielinton-cpu.github.io/fmn-housing-calc/privacy.html">Privacy policy and contact</a></footer>
+</main>
+<script src="start.js"></script>
+</body>
+</html>
