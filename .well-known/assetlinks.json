@@ -1,0 +1,23 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.linton.naira_finance_hub",
+      "sha256_cert_fingerprints": [
+        "95:DB:70:DE:02:D8:87:63:39:14:5C:C5:FF:C0:7D:8B:93:E4:6F:BB:62:2E:D9:3C:A8:DB:28:50:41:EB:1C:2D",
+        "05:12:D6:1F:EF:6F:51:E1:AC:07:6F:FD:D3:DF:C5:32:1C:F9:DA:A2:D9:96:B3:11:DC:9E:3A:B2:C2:A5:65:7D"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.linton.naira_finance_hub.personal",
+      "sha256_cert_fingerprints": [
+        "05:12:D6:1F:EF:6F:51:E1:AC:07:6F:FD:D3:DF:C5:32:1C:F9:DA:A2:D9:96:B3:11:DC:9E:3A:B2:C2:A5:65:7D"
+      ]
+    }
+  }
+]
