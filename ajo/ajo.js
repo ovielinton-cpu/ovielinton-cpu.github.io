@@ -255,7 +255,7 @@ function app(g) {
   const { me } = state.me, change = !state.over && me !== null && h("button", { class: "quiet", onclick: () => who(g) }, me ? `You are ${me}. Change` : "You only look on. Change");
   const deep = `intent://ajo/${state.key}#Intent;scheme=lintonhub;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`;
   return h("footer", {}, android && h("a", { class: "button gold", href: deep }, "Open in the app"), android && h("a", { class: "button", href: PLAY, style: { background: "#5b2a9a" } }, "Get the app on Google Play"),
-    h("div", {}, android ? "In the app you also see it without internet, and it reminds you when a payment is due." : iphone ? "On an iPhone this page is all you need: add it to your Home Screen." : "On an Android phone you can open this group in the app too."), change,
+    h("div", {}, android ? "In the app you also see it without internet, and it reminds you when a payment is due." : iphone ? navigator.standalone ? "This page keeps itself up to date." : "On an iPhone this page is all you need. To keep it like an app: tap the Share sign (or ⋯ and Share), then “Add to Home Screen”." : "On an Android phone you can open this group in the app too."), change,
     h("div", {}, "This group is locked: only people with the link can read it. ", h("a", { href: PRIVACY }, "Privacy"), ". ", h("a", { href: `mailto:ovielinton@gmail.com?subject=${encodeURIComponent("Report a live group")}&body=${encodeURIComponent(`I want to report the live group with the number ${state.at}.\n\nWhat is wrong with it:\n`)}` }, "Report this group")));
 }
 

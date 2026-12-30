@@ -14,7 +14,10 @@
 <meta property="og:image" content="https://ovielinton-cpu.github.io/ajo/img/invite.jpg">
 <meta property="og:url" content="https://ovielinton-cpu.github.io/ajo/">
 <link rel="icon" href="img/logo.jpg">
-<link rel="apple-touch-icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="img/icon.png">
+<meta name="apple-mobile-web-app-title" content="Live Ajo">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root { --night: #0a0616; --ink: #2a0845; --gold: #ffd54f; --soft: #d9cfe6; --green: #5de88c; --orange: #ffb74d; --red: #ff5252; --pane: rgba(10, 6, 22, .72); --rim: rgba(142, 107, 255, .5); }
 * { box-sizing: border-box; margin: 0; }
@@ -36,11 +39,11 @@ h2 { font-size: 15px; font-weight: 700; }
 .soft { color: var(--soft); font-size: 13px; } .gold { color: var(--gold); } .green { color: var(--green); } .orange { color: var(--orange); } .bad { color: #ff9e94; }
 .row { display: flex; align-items: center; gap: 10px; } .row > .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .big { font-size: 17px; font-weight: 800; line-height: 1.25; }
-button, .button { font: 700 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; border: 0; border-radius: 24px; padding: 13px 18px; cursor: pointer; text-align: center; text-decoration: none; display: block; width: 100%; background: #2e8b57; text-shadow: none; }
+button, .button { font: 700 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; border: 0; border-radius: 24px; padding: 13px 18px; cursor: pointer; text-align: center; text-decoration: none; display: block; width: 100%; background: #2e8b57; text-shadow: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 button:active, .button:active { filter: brightness(1.2); } button:focus-visible, .button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 button[disabled] { opacity: .55; cursor: default; }
 button.gold, .button.gold { background: var(--gold); color: var(--ink); } button.quiet { background: none; color: var(--soft); padding: 8px; font-size: 13px; width: auto; } button.line { background: rgba(10, 6, 22, .45); border: 1px solid var(--soft); }
-.ring { position: relative; width: 100%; aspect-ratio: 1 / 1.1; max-height: 520px; overflow: hidden; border-radius: 24px; touch-action: pan-y; }
+.ring { position: relative; width: 100%; aspect-ratio: 1 / 1.1; max-height: 520px; overflow: hidden; border-radius: 24px; touch-action: pan-y; -webkit-user-select: none; user-select: none; } img { -webkit-touch-callout: none; }
 .ring .galaxy { position: absolute; left: 50%; top: 51.5%; width: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); }
 .ring .galaxy img { width: 100%; height: 100%; animation: turn 140s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
